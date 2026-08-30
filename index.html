@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joshua | Developer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: #0a0a0f;
+            color: #e5e7eb;
+            text-align: center;
+            padding: 40px 20px;
+            margin: 0;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .navbar a {
+            font-family: 'Orbitron', sans-serif;
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .navbar a:hover {
+            color: #0ea5e9;
+            text-shadow: 0 0 10px #38bdf8;
+            transform: translateY(-2px);
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #38bdf8;
+            margin-top: 60px;
+            font-size: 28px;
+            letter-spacing: 2px;
+        }
+
+        h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            font-size: 20px;
+            color: #9ca3af;
+            font-weight: 500;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: #111827;
+            margin: 12px auto;
+            padding: 16px;
+            max-width: 320px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            border: 1px solid #1f2937;
+            transition: all 0.3s;
+        }
+
+        li:hover {
+            transform: scale(1.04);
+            border-color: #38bdf8;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+        }
+
+        .project {
+            background: #111827;
+            max-width: 420px;
+            margin: 25px auto;
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid #1f2937;
+            transition: all 0.3s;
+        }
+
+        .project:hover {
+            transform: translateY(-10px);
+            border-color: #38bdf8;
+            box-shadow: 0 15px 30px rgba(56, 189, 248, 0.2);
+        }
+
+        button {
+            font-family: 'Orbitron', sans-serif;
+            background: #38bdf8;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            margin: 12px;
+            color: #0a0a0f;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: all 0.25s;
+        }
+
+        button:hover {
+            background: #0ea5e9;
+            transform: scale(1.06);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+        }
+
+        /* Light mode */
+        .light {
+            background: #f8fafc;
+            color: #111827;
+        }
+
+        .light p { color: #4b5563; }
+        .light li, .light .project {
+            background: #e2e8f0;
+            border-color: #cbd5e1;
+        }
+        .light .navbar a { color: #0284c7; }
+        .light h1 {
+            background: linear-gradient(90deg, #0284c7, #6366f1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .light .project:hover {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        /* ========== CHATBOT STYLES ========== */
+        #chat-button {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #38bdf8;
+            color: #0a0a0f;
+            font-size: 28px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(56, 189, 248, 0.4);
+            z-index: 1000;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #chat-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(56, 189, 248, 0.6);
+        }
+
+        #chat-window {
+            position: fixed;
+            bottom: 100px;
+            right: 25px;
+            width: 320px;
+            height: 420px;
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 16px;
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        #chat-header {
+            background: #1f2937;
+            padding: 14px 18px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            color: #38bdf8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #chat-close {
+            background: none;
+            border: none;
+            color: #9ca3af;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 0;
+            margin: 0;
+        }
+
+        #chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .bot-message {
+            background: #1f2937;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .user-message {
+            background: #38bdf8;
+            color: #0a0a0f;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            font-weight: 600;
+        }
+
+        #chat-input-area {
+            display: flex;
+            padding: 12px;
+            border-top: 1px solid #1f2937;
+            gap: 8px;
+        }
+
+        #chat-input {
+            flex: 1;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid #374151;
+            background: #0a0a0f;
+            color: white;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 15px;
+            outline: none;
+        }
+
+        #chat-input:focus {
+            border-color: #38bdf8;
+        }
+
+        #chat-send {
+            background: #38bdf8;
+            border: none;
+            width: 42px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            color: #0a0a0f;
+            font-weight: bold;
+        }
+
+        /* Light mode for chatbot */
+        .light #chat-window {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+        .light #chat-header {
+            background: #e2e8f0;
+            color: #0284c7;
+        }
+        .light .bot-message {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+        .light #chat-input {
+            background: white;
+            color: #1e293b;
+            border-color: #cbd5e1;
+        }
+      .hero {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.tagline {
+    color: #38bdf8;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    letter-spacing: 4px;
+}
+
+.hero-text {
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+.hero button {
+    margin-top: 20px;
+      }
+      @media (max-width: 600px) {
+
+    body {
+        padding: 25px 15px;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    .navbar {
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .navbar a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 60vh;
+    }
+
+    .hero-text {
+        font-size: 17px;
+    }
+
+    .project {
+        width: auto;
+        margin: 18px 5px;
+        padding: 20px;
+    }
+
+    #chat-window {
+        width: calc(100% - 30px);
+        right: 15px;
+        bottom: 90px;
+    }
+
+    #chat-button {
+        right: 15px;
+        bottom: 20px;
+    }
+      }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+    </nav>
+
+    <section id="home" class="hero fade-in">
+    <p class="tagline">WELCOME TO MY WORLD</p>
+
+    <h1>Hello, I'm Joshua 👋</h1>
+
+    <p class="hero-text">
+        I'm a beginner developer building cool things with
+        HTML, CSS and JavaScript.
+    </p>
+
+    <button onclick="scrollToProjects()">View My Projects 🚀</button>
+    </section>
+
+    <section id="about" class="fade-in" style="animation-delay: 0.15s;">
+        <p>I'm learning to become a developer.</p>
+    </section>
+
+    <section id="skills" class="fade-in" style="animation-delay: 0.3s;">
+        <h2>My Skills</h2>
+        <ul>
+            <li>HTML 💻</li>
+            <li>CSS 🎨</li>
+            <li>JavaScript ⚡</li>
+        </ul>
+    </section>
+
+    <section id="projects" class="fade-in" style="animation-delay: 0.45s;">
+        <h2>My Projects</h2>
+
+        <div class="project">
+    <h3>🌐 My Portfolio</h3>
+
+    <p>
+        My first website built with HTML, CSS and JavaScript.
+    </p>
+
+    <button onclick="showProject()">View Project</button>
+        </div>
+    </section>
+
+    <div class="fade-in" style="animation-delay: 0.6s;">
+        <button onclick="contactMe()">Contact Me</button>
+        <button onclick="toggleMode()">🌙 Change Theme</button>
+    </div>
+
+    <!-- Chatbot Button -->
+    <button id="chat-button" onclick="toggleChat()">💬</button>
+
+    <!-- Chat Window -->
+    <div id="chat-window">
+        <div id="chat-header">
+            <span>Joshua's Bot 🤖</span>
+            <button id="chat-close" onclick="toggleChat()">✕</button>
+        </div>
+        <div id="chat-messages">
+            <div class="message bot-message">Hey! I'm Joshua's assistant. Ask me anything about him 😎</div>
+        </div>
+        <div id="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Type a message..." onkeydown="if(event.key==='Enter') sendMessage()">
+            <button id="chat-send" onclick="sendMessage()">➤</button>
+        </div>
+    </div>
+
+    <script>
+        function contactMe() {
+            alert("Email me at: joshuatumusiime555@gmail.com");
+        }
+
+        function toggleMode() {
+            document.body.classList.toggle("light");
+        }
+
+        // ========== CHATBOT ==========
+        function toggleChat() {
+            const chat = document.getElementById("chat-window");
+            chat.style.display = chat.style.display === "flex" ? "none" : "flex";
+        }
+
+        function sendMessage() {
+            const input = document.getElementById("chat-input");
+            const message = input.value.trim();
+            if (!message) return;
+
+            addMessage(message, "user");
+            input.value = "";
+
+            setTimeout(() => {
+                const reply = getBotReply(message);
+                addMessage(reply, "bot");
+            }, 600);
+        }
+
+        /**
+ * @param {string} text
+ * @param {"user"|"bot"} sender
+ */
+function addMessage(text, sender) {
+            const messages = document.getElementById("chat-messages");
+            const div = document.createElement("div");
+            div.className = `message ${sender}-message`;
+            div.textContent = text;
+            messages.appendChild(div);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        /**
+ * @param {string} message
+ * @returns {string}
+ */
+function getBotReply(message) {
+            const msg = message.toLowerCase();
+
+            if (msg.includes("hello") || msg.includes("hi") || msg.includes("hey")) {
+                return "Hey there! 👋 How can I help you?";
+            }
+            if (msg.includes("name") || msg.includes("who are you")) {
+                return "I'm Joshua's personal bot. Nice to meet you!";
+            }
+            if (msg.includes("joshua") || msg.includes("about")) {
+                return "Joshua is learning to become a developer. He's currently focusing on HTML, CSS and JavaScript!";
+            }
+            if (msg.includes("skill") || msg.includes("know")) {
+                return "Joshua knows HTML 💻, CSS 🎨 and JavaScript ⚡. He's leveling up every day!";
+            }
+            if (msg.includes("project") || msg.includes("portfolio")) {
+                return "He built this portfolio website, and he's planning to create a cool bot in the future 🤖";
+            }
+            if (msg.includes("contact") || msg.includes("email") || msg.includes("reach")) {
+                return "You can reach Joshua at: joshuatumusiime555@gmail.com 📧";
+            }
+            if (msg.includes("bot") || msg.includes("future")) {
+                return "The Future Bot is still under construction... but you're already talking to an early version of it 😉";
+            }
+            if (msg.includes("thank")) {
+                return "You're welcome! 😎";
+            }
+            if (msg.includes("bye") || msg.includes("goodbye")) {
+                return "See you later! Keep coding 💻";
+            }
+
+            // Default replies
+            const defaults = [
+                "Interesting! Tell me more.",
+                "Hmm, I'm still learning. Try asking about Joshua's skills or projects!",
+                "Not sure about that one 😅 Ask me about Joshua!",
+                "I'm a simple bot for now. Ask me something about the portfolio!"
+            ];
+            return defaults[Math.floor(Math.random() * defaults.length)];
+     const chatInput = document.getElementById("chat-input");
+
+chatInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+});   }
+      function scrollToProjects() {
+    document.getElementById("projects").scrollIntoView({
+        behavior: "smooth"
+    });
+         function showProject() {
+    alert("You're already viewing my first project! 🚀");
+}                                        }
+    </script>
+
+</body>
+</html>
